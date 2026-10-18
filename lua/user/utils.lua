@@ -89,9 +89,6 @@ function M.big_h(vis)
     if newcol == oldcol then
         vim.cmd('norm! g0')
     end
-    if vis == 1 then
-        vim.cmd('norm! m>`>gv')
-    end
 end
 
 -- Smart motion to end of the line
@@ -104,9 +101,6 @@ function M.big_l(vis)
     local newcol = vim.fn.col('.')
     if newcol == oldcol then
         vim.cmd('norm! g$')
-    end
-    if vis == 1 then
-        vim.cmd('norm! m>`>gv')
     end
 end
 
