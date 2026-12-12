@@ -24,7 +24,6 @@ keymap("v", "/", "/\\v")
 keymap("n", "<leader>w", ":w<CR>")
 keymap("n", "<leader>q", utils.smart_close)
 keymap("i", "<leader>w", "<ESC>:w<CR>")
-keymap("i", "<leader>q", "<ESC>:lua require('utils').smart_close()<CR>")
 keymap("n", "<leader>Q", ":wqall<CR>")
 keymap("i", "<leader>Q", "<ESC>:wqall<CR>")
 keymap("n", "<leader>x", ":pclose | nohls<CR>")
@@ -98,7 +97,6 @@ keymap("v", ".", ":normal . <CR>")
 -- shorthand commands
 vim.cmd([[
 cabbr setwd cd %:h<CR>:pwd<CR>
-cabbr d2u lua require('utils').dos2unix()
 ]])
 
 -- Grab command output into an editable, searchable split buffer
@@ -123,7 +121,6 @@ keymap("n", "<leader>tr", ":!ctags -R<CR>")
 keymap("n", "<leader>z", "[s1z=")
 
 -- Custom utility mappings
-keymap("n", "<F5>", utils.writing_toggle)
 keymap("n", "gs", utils.kill_white_space)
 keymap("n", "<C-w>m", utils.toggle_max)
 keymap("n", "<leader>W", "m[ggVGg<C-g><Esc>`[")

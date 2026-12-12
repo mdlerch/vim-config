@@ -86,6 +86,12 @@ return {
     config = function()
       local cmp = require('cmp')
       cmp.setup({
+        -- Popup opens automatically but with NOTHING selected; it is ignored
+        -- until <Tab>/<S-Tab> moves into it. Only then does <CR> accept.
+        preselect = cmp.PreselectMode.None,
+        completion = {
+          completeopt = "menu,menuone,noselect",
+        },
         snippet = {
           expand = function(args)
             require('luasnip').lsp_expand(args.body)
@@ -96,7 +102,7 @@ return {
           ['<C-f>'] = cmp.mapping.scroll_docs(4),
           ['<C-Space>'] = cmp.mapping.complete(),
           ['<C-e>'] = cmp.mapping.abort(),
-          ['<CR>'] = cmp.mapping.confirm({ select = true }),
+          ['<CR>'] = cmp.mapping.confirm({ select = false }), -- plain newline unless an item was tabbed to
           ['<Tab>'] = cmp.mapping(function(fallback)
             if cmp.visible() then
               cmp.select_next_item()

@@ -2,7 +2,7 @@
 -- Helper Utilities Module
 -- Purpose: Houses all custom helper functions, statusline generators, and logic.
 -- What goes here:
---  * Local state variables used by custom functions (e.g. writing_on, toggle_max_prev).
+--  * Local state variables used by custom functions (e.g. toggle_max_prev).
 --  * Custom editing, terminal, layout, and preview launcher functions.
 --  * Statusline rendering logic.
 -- Functions are returned in a table 'M' to be cleanly required elsewhere.
@@ -38,11 +38,6 @@ function M.smart_close()
         end
         vim.cmd("close")
     end
-end
-
--- convert endlines from dos to unix
-function M.dos2unix()
-    vim.cmd([[%s/\r//g]])
 end
 
 -- place output of vim command into new split
@@ -150,27 +145,6 @@ function M.toggle_max()
     end
 end
 
--- WritingToggle
-local writing_on = false
-local oldtw = 80
-function M.writing_toggle()
-    if not writing_on then
-        oldtw = vim.bo.textwidth
-        local mainwindow = vim.fn.winnr()
-        local mycolumns = vim.bo.textwidth + vim.wo.numberwidth + vim.wo.foldcolumn
-        vim.cmd("vnew padding_test")
-        vim.bo.readonly = true
-        vim.cmd(mainwindow .. "wincmd w")
-        vim.bo.textwidth = 0
-        vim.cmd("vertical resize " .. mycolumns)
-        writing_on = true
-    else
-        vim.bo.textwidth = oldtw
-        vim.cmd("bdelete padding_test")
-        writing_on = false
-    end
-end
-
 -- List F-keys info
 function M.list_f_keys()
     local message = [[
@@ -178,7 +152,7 @@ F1 Built-in make (all)
 F2 Built-in clean 
 F3 set in project? 
 F4 Built-in diff 
-F5 WritingToggle 
+F5 NONE
 F6 NONE 
 F7 NONE
 F8 NONE

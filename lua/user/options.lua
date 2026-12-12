@@ -28,7 +28,6 @@ opt.textwidth = 80
 opt.formatoptions = "clt"
 opt.cinoptions:append("(0")
 opt.cpoptions:append("J")
-opt.formatprg = "par -w80"
 
 -- Appearance
 opt.termguicolors = true
