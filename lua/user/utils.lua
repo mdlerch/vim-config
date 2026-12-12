@@ -99,6 +99,30 @@ function M.big_l(vis)
     end
 end
 
+-- Fix the nearest misspelling at or before the cursor with the first
+-- suggestion, then put the cursor back where it was (adjusted for the
+-- corrected word's length change). Never wraps around the end of the file.
+function M.fix_last_spell()
+    local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+    local len_before = #vim.api.nvim_get_current_line()
+
+    local wrapscan = vim.o.wrapscan
+    vim.o.wrapscan = false
+    pcall(vim.cmd, "normal! [s")
+    vim.o.wrapscan = wrapscan
+
+    local srow, scol = unpack(vim.api.nvim_win_get_cursor(0))
+    if srow == row and scol == col then
+        return -- nothing misspelled behind us
+    end
+
+    vim.cmd("normal! 1z=")
+    if srow == row then
+        col = col + (#vim.api.nvim_get_current_line() - len_before)
+    end
+    vim.api.nvim_win_set_cursor(0, { row, col })
+end
+
 -- remove trailing whitespace on current line
 function M.kill_white_space()
     if vim.bo.modifiable and not vim.bo.readonly then

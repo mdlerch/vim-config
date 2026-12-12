@@ -119,6 +119,9 @@ keymap("n", "<leader>tr", ":!ctags -R<CR>")
 
 -- Quick spell fix
 keymap("n", "<leader>z", "[s1z=")
+-- Insert mode: fix the last misspelling without leaving insert mode or moving
+-- the cursor. <C-g>u makes the fix its own undo step.
+keymap("i", "<leader>z", "<C-g>u<Cmd>lua require('user.utils').fix_last_spell()<CR><C-g>u")
 
 -- Custom utility mappings
 keymap("n", "gs", utils.kill_white_space)

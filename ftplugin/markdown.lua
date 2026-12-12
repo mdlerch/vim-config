@@ -147,3 +147,21 @@ local function toggle_checkbox()
   if new ~= line then vim.api.nvim_set_current_line(new) end
 end
 map("n", "<leader>ch", toggle_checkbox, "Toggle checkbox")
+
+-- 7. K: hover preview of the link under the cursor (marksman) in a floating
+-- window. Press K again to enter it and scroll; move the cursor to close it.
+-- Overrides the global K -> <Nop> for markdown buffers only.
+map("n", "K", function()
+  if #vim.lsp.get_clients({ bufnr = 0, name = "marksman" }) > 0 then
+    vim.lsp.buf.hover({ border = "rounded", max_width = 80, max_height = 20 })
+  end
+end, "Preview link (marksman hover)")
+
+-- 8. ,o: outline of this file's headings in Telescope (fuzzy-find and jump).
+map("n", "<leader>o", function()
+  if #vim.lsp.get_clients({ bufnr = 0, name = "marksman" }) > 0 then
+    require("telescope.builtin").lsp_document_symbols({ prompt_title = "Headings" })
+  else
+    vim.notify("marksman isn't attached to this buffer", vim.log.levels.WARN)
+  end
+end, "Outline: headings in this file")
