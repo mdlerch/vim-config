@@ -50,15 +50,15 @@ return {
       "hrsh7th/cmp-nvim-lsp",
     },
     config = function()
+      -- Advertise nvim-cmp's completion capabilities to every LSP server.
+      -- ('*' applies to all configs enabled via vim.lsp.enable / mason-lspconfig.)
+      vim.lsp.config("*", {
+        capabilities = require('cmp_nvim_lsp').default_capabilities(),
+      })
       require("mason").setup()
       require("mason-lspconfig").setup({
-        ensure_installed = { "clangd", "pyright", "r_language_server" },
+        ensure_installed = { "clangd", "pyright", "r_language_server", "marksman" },
         automatic_enable = true,
-      })
-      local capabilities = require('cmp_nvim_lsp').default_capabilities()
-      vim.lsp.default_config = vim.lsp.default_config or {}
-      vim.lsp.default_config = vim.tbl_deep_extend("force", vim.lsp.default_config, {
-        capabilities = capabilities,
       })
     end
   },

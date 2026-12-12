@@ -101,3 +101,49 @@ map("i", "<leader>4", function()
   vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<C-g>u", true, true, true), "n", true)
   toggle_section(4)
 end, "Set H4 (####)")
+
+-- 5. Links: `gf` follows markdown/[[wiki]] links via marksman (LSP), and falls
+-- back to the built-in `gf` everywhere else (e.g. on a bare file path).
+local link_nodes = {
+  inline_link = true, full_reference_link = true, collapsed_reference_link = true,
+  shortcut_link = true, link_text = true, link_destination = true, link_label = true,
+}
+local function cursor_on_link()
+  -- Make sure the inline-markdown injection for this line is parsed, otherwise
+  -- get_node() only sees the block-level `inline` node.
+  local row = vim.api.nvim_win_get_cursor(0)[1] - 1
+  pcall(function() vim.treesitter.get_parser(0):parse({ row, row + 1 }) end)
+  local ok, node = pcall(vim.treesitter.get_node, { ignore_injections = false })
+  while ok and node do
+    if link_nodes[node:type()] then return true end
+    node = node:parent()
+  end
+  return false
+end
+
+map("n", "gf", function()
+  local has_marksman = #vim.lsp.get_clients({ bufnr = 0, name = "marksman" }) > 0
+  if has_marksman and cursor_on_link() then
+    vim.lsp.buf.definition()
+  else
+    vim.cmd("normal! gf")
+  end
+end, "Follow link (marksman) or file under cursor")
+
+-- 6. Checkboxes: toggle `- [ ]` <-> `- [x]`; on a plain list item, add `[ ]`.
+local function toggle_checkbox()
+  local line = vim.api.nvim_get_current_line()
+  local new
+  if line:match("^%s*[-*+] %[ %]") or line:match("^%s*%d+[.)] %[ %]") then
+    new = line:gsub("%[ %]", "[x]", 1)
+  elseif line:match("^%s*[-*+] %[[xX]%]") or line:match("^%s*%d+[.)] %[[xX]%]") then
+    new = line:gsub("%[[xX]%]", "[ ]", 1)
+  else
+    new = line:gsub("^(%s*[-*+] )", "%1[ ] ", 1)
+    if new == line then
+      new = line:gsub("^(%s*%d+[.)] )", "%1[ ] ", 1)
+    end
+  end
+  if new ~= line then vim.api.nvim_set_current_line(new) end
+end
+map("n", "<leader>ch", toggle_checkbox, "Toggle checkbox")

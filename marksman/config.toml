@@ -1,0 +1,7 @@
+# Marksman (markdown LSP) user config.
+# Symlinked by `make` to ~/Library/Application Support/marksman/config.toml (macOS).
+# A vault can still override this with its own .marksman.toml at its root.
+
+[completion]
+# Insert [[File Name]] (Obsidian style) instead of [[slugified-title]].
+wiki.style = "file-stem"
